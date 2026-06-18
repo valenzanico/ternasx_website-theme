@@ -1,0 +1,99 @@
+{{!< default}}
+
+<div class="error-container">
+    <div class="error-content">
+        <div class="error-card">
+            <h1 class="error-code">{{statusCode}}</h1>
+            <h2 class="error-message">{{message}}</h2>
+            {{#if statusCode}}
+                {{#match statusCode "404"}}
+                    <p class="error-description">La pagina che stai cercando non esiste.<br>Potrebbe essere stata spostata, eliminata o l'URL potrebbe essere errato.</p>
+                {{else}}
+                    <p class="error-description">Si è verificato un errore imprevisto.<br>Riprova più tardi.</p>
+                {{/match}}
+            {{else}}
+                <p class="error-description">Si è verificato un errore imprevisto.<br>Riprova più tardi.</p>
+            {{/if}}
+            <div class="error-actions">
+                <a href="{{@site.url}}" class="error-home-link">Torna alla home</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+.error-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 70vh;
+    background: #fff;
+    padding: 2rem;
+}
+
+.error-content {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.error-card {
+    background: var(--rosso-terna);
+    color: #fff;
+    border-radius: 24px;
+    box-shadow: 0 8px 32px rgba(160,21,32,0.15);
+    padding: 3rem 2rem;
+    max-width: 420px;
+    width: 100%;
+    text-align: center;
+    border: 2px solid #fff;
+}
+
+.error-code {
+    font-size: 5rem;
+    font-weight: 900;
+    color: #fff;
+    margin-bottom: 1rem;
+    font-family: var(--font-black);
+    letter-spacing: -2px;
+    text-shadow: 0 2px 8px rgba(160,21,32,0.15);
+}
+
+.error-message {
+    font-size: 2rem;
+    color: #fff;
+    margin-bottom: 1rem;
+    font-family: var(--font-medium);
+    text-shadow: 0 1px 4px rgba(160,21,32,0.10);
+}
+
+.error-description {
+    color: #fff;
+    font-size: 1.1rem;
+    margin-bottom: 2rem;
+    font-family: var(--font-regular);
+    line-height: 1.5;
+}
+
+.error-home-link {
+    display: inline-block;
+    padding: 1rem 2rem;
+    background-color: #fff;
+    color: var(--rosso-terna);
+    text-decoration: none;
+    border-radius: 8px;
+    font-family: var(--font-medium);
+    font-size: 1.1rem;
+    font-weight: 600;
+    box-shadow: 0 2px 8px rgba(160,21,32,0.10);
+    border: none;
+    transition: background 0.3s, color 0.3s;
+}
+
+.error-home-link:hover {
+    background-color: var(--rosso-terna);
+    color: #fff;
+    border: 2px solid #fff;
+}
+</style>

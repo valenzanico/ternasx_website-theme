@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="{{@site.locale}}">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{meta_title}}</title>
+    
+    {{ghost_head}}
+    
+    <link rel="stylesheet" href="{{asset "css/vars.css"}}">
+    <link rel="stylesheet" href="{{asset "css/index.css"}}">
+    
+    {{#is "post, page, tag, author"}}
+        <link rel="stylesheet" href="{{asset "css/content.css"}}">
+    {{/is}}
+    {{#is "post"}}
+        <link rel="stylesheet" href="{{asset "css/post.css"}}">
+    {{/is}}
+    {{#is "page"}}
+        <link rel="stylesheet" href="{{asset "css/page.css"}}">
+    {{/is}}
+    {{#is "tag, author"}}
+        <link rel="stylesheet" href="{{asset "css/archive.css"}}">
+    {{/is}}
+    {{#is "index"}}
+        <link rel="stylesheet" href="{{asset "css/home.css"}}">
+    {{/is}}
+    
+    {{#if @site.icon}}
+        <link rel="icon" href="{{@site.icon}}" type="image/x-icon">
+    {{/if}}
+</head>
+
+<body class="{{body_class}}" data-color-scheme="{{@custom.color_scheme}}">
+    <div class="header" data-navigation-layout="{{@custom.navigation_layout}}">
+        <a href="{{@site.url}}">
+            {{#if @site.logo}}
+                <img class="logo" src="{{@site.logo}}" alt="{{@site.title}}" />
+            {{else}}
+                <img class="logo" src="{{asset "images/logo0.svg"}}" alt="{{@site.title}}" />
+            {{/if}}
+        </a>
+        
+        <div class="menu">
+            <p>Menu</p>  
+            <svg class="menu-icon" width="22" height="25" viewBox="0 0 22 25" fill="none"
+                xmlns="http://www.w3.org/2000/svg">
+                <rect y="5.65128" width="21.8987" height="1.41282" fill="white" />
+                <rect width="21.8987" height="1.41282" fill="white" />
+                <rect y="11.3026" width="21.8987" height="1.41282" fill="white" />
+                <path
+                    d="M10.0659 23.8418C10.3588 24.1347 10.8336 24.1347 11.1265 23.8418L15.8995 19.0689C16.1924 18.776 16.1924 18.3011 15.8995 18.0082C15.6066 17.7153 15.1317 17.7153 14.8388 18.0082L10.5962 22.2509L6.35355 18.0082C6.06066 17.7153 5.58578 17.7153 5.29289 18.0082C5 18.3011 5 18.776 5.29289 19.0689L10.0659 23.8418ZM11.3462 23.3115V12.7154H9.84619V23.3115H11.3462Z"
+                    fill="white" />
+            </svg>
+        </div>
+        
+        <div class="dropdown-menu">
+            {{navigation}}
+            
+            {{!-- <ul>
+                {{#if @site.navigation}}
+                    {{#foreach @site.navigation}}
+                        <li><a href="{{url}}">{{label}}</a></li>
+                    {{/foreach}}
+                
+            </ul> --}}
+
+        </div>
+    </div>
+
+    <main>
+        {{{body}}}
+    </main>
+
+    <footer class="site-footer">
+        <div class="footer-inner">
+            <span class="footer-title">{{@site.title}}</span>
+            <span class="footer-meta">© {{date format="YYYY"}}</span>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            const menuIcon = document.querySelector(".menu-icon");
+            const menuButton = document.querySelector(".menu");
+            const dropdownMenu = document.querySelector(".dropdown-menu");
+            let isMenuOpen = false;
+
+            menuButton.addEventListener("click", () => {
+                if (isMenuOpen) {
+                    dropdownMenu.classList.remove("open");
+                    menuIcon.classList.remove("rotate-90");
+                    menuIcon.classList.add("rotate-0");
+                } else {
+                    dropdownMenu.classList.add("open");
+                    menuIcon.classList.remove("rotate-0");
+                    menuIcon.classList.add("rotate-90");
+                }
+                isMenuOpen = !isMenuOpen;
+            });
+        });
+    </script>
+
+    {{ghost_foot}}
+</body>
+
+</html>

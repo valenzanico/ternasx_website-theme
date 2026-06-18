@@ -1,0 +1,72 @@
+{{#if pagination}}
+<nav class="pagination">
+    {{#if pagination.prev}}
+        <a href="{{pagination.prev}}" class="pagination-button pagination-prev">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M10 12L6 8L10 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            Precedente
+        </a>
+    {{/if}}
+    
+    <div class="pagination-info">
+        Pagina {{pagination.page}} di {{pagination.pages}}
+    </div>
+    
+    {{#if pagination.next}}
+        <a href="{{pagination.next}}" class="pagination-button pagination-next">
+            Successiva
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M6 4L10 8L6 12" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+        </a>
+    {{/if}}
+</nav>
+
+<style>
+.pagination {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 2rem;
+    margin: 3rem 0;
+    padding: 2rem 0;
+    border-top: 1px solid #575757;
+}
+
+.pagination-button {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.75rem 1.5rem;
+    background-color: var(--rosso-terna);
+    color: white;
+    text-decoration: none;
+    border-radius: 5px;
+    font-family: var(--font-medium);
+    transition: background-color 0.3s ease;
+}
+
+.pagination-button:hover {
+    background-color: #a01520;
+}
+
+.pagination-info {
+    font-family: var(--font-regular);
+    color: #ffffff;
+    font-size: 1rem;
+}
+
+@media (max-width: 576px) {
+    .pagination {
+        flex-direction: column;
+        gap: 1rem;
+    }
+    
+    .pagination-button {
+        width: 100%;
+        justify-content: center;
+    }
+}
+</style>
+{{/if}}

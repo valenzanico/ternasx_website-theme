@@ -1,0 +1,52 @@
+{{!< default}}
+
+<div class="tag-container">
+    <header class="tag-header">
+        <h1 class="tag-name">{{name}}</h1>
+        {{#if description}}
+            <p class="tag-description">{{description}}</p>
+        {{/if}}
+        {{#if feature_image}}
+            <div class="tag-feature-image">
+                <img src="{{img_url feature_image size="xl"}}" alt="{{name}}" />
+            </div>
+        {{/if}}
+    </header>
+    
+    <div class="tag-posts">
+        <div class="posts-grid">
+            {{#foreach posts}}
+                <article class="post-card {{post_class}}">
+                    {{#if feature_image}}
+                        <div class="post-card-image">
+                            <a href="{{url}}">
+                                <img src="{{img_url feature_image size="m"}}" alt="{{title}}" />
+                            </a>
+                        </div>
+                    {{/if}}
+                    
+                    <div class="post-card-content">
+                        <h3 class="post-card-title">
+                            <a href="{{url}}">{{title}}</a>
+                        </h3>
+                        <div class="post-card-meta">
+                            <time datetime="{{date format="YYYY-MM-DD"}}">{{date format="DD MMMM YYYY"}}</time>
+                            {{#if authors}}
+                                <span class="post-card-authors">
+                                    {{#foreach authors}}
+                                        <a href="{{url}}">{{name}}</a>{{#unless @last}}, {{/unless}}
+                                    {{/foreach}}
+                                </span>
+                            {{/if}}
+                        </div>
+                        {{#if excerpt}}
+                            <p class="post-card-excerpt">{{excerpt words="20"}}</p>
+                        {{/if}}
+                    </div>
+                </article>
+            {{/foreach}}
+        </div>
+    </div>
+</div>
+
+{{pagination}}

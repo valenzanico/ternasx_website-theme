@@ -1,0 +1,13 @@
+# Ghost Routes Configuration
+# Questo file va messo nella root dell'installazione Ghost (NON nel tema)
+# Percorso: /ghost/content/settings/routes.yaml
+
+routes:
+  /:
+    template: page-home
+    data: page.home
+
+collections:
+  /articoli/:
+    permalink: /articoli/{slug}/
+    template: post

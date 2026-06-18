@@ -1,0 +1,123 @@
+<div class="rappresentanti">
+  <div class="cards-grid">
+    <div class="card">
+      <span class="badge badge-senato">Senato Accademico</span>
+      <h3>Francesca Rausa</h3>
+      <p class="desc">Contatti, bla bla bla cosa fa il senato</p>
+    </div>
+
+    <div class="card">
+      <span class="badge badge-organi">Scuola 3i</span>
+      <h3>Giuseppe Cirimele</h3>
+      <p class="desc">Contatti</p>
+    </div>
+
+    <div class="card">
+      <span class="badge badge-organi">Scuola AUIC</span>
+      <h3>David Gryka</h3>
+      <p class="desc">Contatti</p>
+    </div>
+
+    <div class="card">
+      <span class="badge badge-organi">Scuola Design</span>
+      <h3>Laura De Caria</h3>
+      <p class="desc">Contatti</p>
+    </div>
+
+    <div class="card">
+      <span class="badge badge-organi">Scuola ICAT</span>
+      <h3>Giovanni Montefoschi</h3>
+      <p class="desc">Contatti</p>
+    </div>
+    <div class="card">
+      <span class="badge badge-cnsu">CNSU</span>
+      <h3>Tito Maraz Galassi</h3>
+      <p class="desc">Contatti</p>
+    </div>
+    <div class="card">
+      <span class="badge badge-cds">Nucleo di Valutazione</span>
+      <h3>Sofia Riva</h3>
+      <p class="desc">Contatti</p>
+    </div>
+    <div class="card">
+      <span class="badge badge-cds">Comitato Unico di Garanzia</span>
+      <h3>Filippo Palazzetti</h3>
+      <p class="desc">Contatti</p>
+    </div>
+  </div>
+
+</div>
+
+<style>
+  .rappresentanti {
+    --rosso-terna: #bf1925;
+    --lilla: #cf93ff;
+    --sfondo-scuro: #282828;
+    --sfondo-testo: #323232;
+    color: #f2f2f2;
+    margin: 24px 0;
+  }
+
+  .cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 18px;
+  }
+
+  .card {
+    background: var(--sfondo-scuro);
+    border-radius: 14px;
+    padding: 18px;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    box-shadow: 0 8px 18px rgba(0,0,0,0.25);
+  }
+
+  .card h3 {
+    margin: 8px 0 6px;
+    font-size: 18px;
+    color: var(--lilla);
+  }
+
+  .desc {
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.5;
+    color: #d0d0d0;
+  }
+
+  .badge {
+    display: inline-block;
+    padding: 4px 10px;
+    font-size: 11px;
+    font-weight: 700;
+    border-radius: 999px;
+    letter-spacing: 0.2px;
+  }
+
+  .badge-senato {
+    background: var(--rosso-terna);
+    color: #fff;
+  }
+
+  .badge-organi {
+    background: #4a1b1f;
+    color: #fff;
+  }
+  .badge-cnsu {
+    background: #1b4a1b;
+    color: #fff;
+  }
+  .badge-cds {
+    background: #1b1b4a;
+    color: #fff;
+  }
+
+  @media (max-width: 576px) {
+    .card {
+      padding: 16px;
+    }
+    .card h3 {
+      font-size: 17px;
+    }
+  }
+</style>

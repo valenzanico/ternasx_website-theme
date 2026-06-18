@@ -1,0 +1,52 @@
+{{!< default}}
+
+<div class="homepage">
+    <div class="homepage-content">
+        <div class="title">
+            {{#if @site.title}}
+                {{@site.title}}
+            {{else}}
+                La Terna
+                <br />
+                Sinistrorsa
+            {{/if}}
+        </div>
+        <div class="home-p">
+            <p class="home-p2">
+               
+                    {{@site.description}}
+                
+            </p>
+        </div>
+        
+        <img class="vector-left-container" src="{{asset "images/vector-left.svg"}}" />
+        <img class="vector-right-container" src="{{asset "images/vector-right.svg"}}" />
+    </div>
+    
+    <div class="news-section">
+        <div class="news-header">
+            <div class="news-header-title">News</div>
+        </div>
+        <div class="news-content">
+            <div class="news-list">
+                {{#foreach posts limit="5"}}
+                    <article class="article {{post_class}}">
+                        <a href="{{url}}" class="article-link">
+                            <div class="article-media">
+                                {{#if feature_image}}
+                                    <img class="article-image" src="{{img_url feature_image size="s"}}" alt="{{title}}" />
+                                {{/if}}
+                            </div>
+                            <div class="article-content">
+                                <p class="article-title">{{title}}</p>
+                                {{#if excerpt}}
+                                    <p class="article-excerpt">{{excerpt words="18"}}</p>
+                                {{/if}}
+                            </div>
+                        </a>
+                    </article>
+                {{/foreach}}
+            </div>
+        </div>
+    </div>
+</div>
